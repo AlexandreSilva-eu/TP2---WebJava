@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import com.webjava.eventos.entity.Categoria;
-import com.webjava.eventos.respository.CategoriaRepository;
+import com.webjava.eventos.repository.CategoriaRepository;
 
 import java.util.List;
 
@@ -18,15 +18,6 @@ public class CategoriaController {
 	
 	@Autowired
     private CategoriaRepository repository;
-	
-	@GetMapping
-    public String listarCategorias(Model model) {
-        List<Categoria> categorias = repository.findAll();
-       
-        model.addAttribute("categorias", categorias);
-        
-        return "lista-categorias"; //Página HTML!
-    }
 	
 	@GetMapping("/novo")
     public String formularioCadastrarCategoria(Model model) {

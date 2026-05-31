@@ -7,8 +7,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import com.webjava.eventos.entity.Categoria;
 import com.webjava.eventos.entity.Evento;
-import com.webjava.eventos.respository.EventoRepository;
+import com.webjava.eventos.repository.CategoriaRepository;
+import com.webjava.eventos.repository.EventoRepository;
 
 import java.util.List;
 
@@ -18,6 +20,9 @@ public class EventoController {
 	
 	@Autowired
     private EventoRepository repository;
+	
+	@Autowired
+	private CategoriaRepository categoriaRepository;
 	
 	@GetMapping
     public String listarEventos(Model model) {
@@ -31,6 +36,9 @@ public class EventoController {
 	@GetMapping("/novo")
     public String formularioCadastrarEvento(Model model) {
         model.addAttribute("evento", new Evento());
+        
+        List<Categoria> listaDeCategorias = categoriaRepository.findAll();
+        model.addAttribute("categorias", listaDeCategorias);
         
         return "cadastrar-evento";
     }
